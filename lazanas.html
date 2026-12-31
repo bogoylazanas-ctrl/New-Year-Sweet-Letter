@@ -1,0 +1,786 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Dearest Love ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Caveat:wght@500;600;700&family=Playfair+Display&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fbd4df, #ffeaf0, #f6c1d1);
+    font-family: 'Poppins', sans-serif;
+    color: #754957;
+    padding: 22px 14px;
+    overflow-x: hidden;
+}
+
+/* MAIN SCRAPBOOK */
+
+.scrapbook {
+    position: relative;
+    width: 100%;
+    max-width: 1150px;
+    min-height: 950px;
+    margin: auto;
+    padding: 40px 28px;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(95px, .85fr)
+        minmax(0, 2.6fr)
+        minmax(95px, .85fr);
+
+    gap: clamp(12px, 2vw, 24px);
+
+    align-items: center;
+
+    background:
+      radial-gradient(circle, #fff5f8 2px, transparent 3px),
+      linear-gradient(145deg, #f5bdd0, #fbd9e3, #f3b5c9);
+
+    background-size: 45px 45px, cover;
+
+    border-radius: 18px;
+
+    box-shadow: 0 15px 50px #a34d6b30;
+
+    overflow: hidden;
+}
+
+/* FLOATING BACKGROUND DECORATIONS */
+
+.doodle {
+    position: absolute;
+    color: #c05e81;
+    opacity: .65;
+    font-size: 35px;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.d1 { top: 8%; left: 2%; }
+.d2 { top: 25%; right: 2%; }
+.d3 { bottom: 10%; left: 3%; }
+.d4 { bottom: 15%; right: 3%; }
+.d5 { top: 48%; left: 1%; }
+.d6 { top: 55%; right: 1%; }
+
+/* SIDE PHOTO GALLERIES */
+
+.photo-gallery {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 24px;
+
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+/* POLAROID CARDS */
+
+.photo {
+    position: relative;
+    width: 100%;
+    max-width: 180px;
+
+    background: #fffdf9;
+    padding: 9px 9px 27px;
+
+    box-shadow: 0 7px 20px #71445535;
+
+    transition: transform .4s ease, box-shadow .4s ease;
+
+    animation: photoAppear 1s ease both;
+}
+
+.photo::before {
+    content: "";
+    position: absolute;
+    top: -9px;
+    left: 27%;
+    width: 65px;
+    height: 19px;
+    background: repeating-linear-gradient(
+        45deg,
+        #f4a6bb,
+        #f4a6bb 5px,
+        #ffe0e9 5px,
+        #ffe0e9 10px
+    );
+    opacity: .9;
+    transform: rotate(-8deg);
+    z-index: 2;
+}
+
+.photo img {
+    width: 100%;
+    height: clamp(105px, 15vw, 155px);
+    object-fit: cover;
+    display: block;
+    background: #f4dce4;
+}
+
+.photo span {
+    display: block;
+    text-align: center;
+    padding-top: 8px;
+
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(17px, 2vw, 22px);
+    color: #bd6380;
+}
+
+/* POLAROID ROTATIONS */
+
+.left-gallery .photo:nth-child(1) {
+    transform: rotate(-7deg);
+}
+
+.left-gallery .photo:nth-child(2) {
+    transform: rotate(5deg);
+}
+
+.left-gallery .photo:nth-child(3) {
+    transform: rotate(-5deg);
+}
+
+.right-gallery .photo:nth-child(1) {
+    transform: rotate(7deg);
+}
+
+.right-gallery .photo:nth-child(2) {
+    transform: rotate(-5deg);
+}
+
+.right-gallery .photo:nth-child(3) {
+    transform: rotate(6deg);
+}
+
+.photo:hover {
+    transform: rotate(0deg) scale(1.05) !important;
+    box-shadow: 0 12px 30px #71445545;
+    z-index: 5;
+}
+
+@keyframes photoAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* CENTER LETTER */
+
+.letter {
+    position: relative;
+    z-index: 3;
+
+    grid-column: 2;
+    grid-row: 1;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 760px;
+
+    justify-self: center;
+
+    background: #fffaf0;
+
+    padding: clamp(30px, 5vw, 60px) clamp(18px, 4vw, 45px);
+
+    border: 1px solid #f0e0d1;
+
+    box-shadow: 0 10px 35px #75404b20;
+
+    text-align: center;
+
+    animation: letterAppear 1.2s ease;
+}
+
+@keyframes letterAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* LETTER HEADER */
+
+.letter h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(34px, 5vw, 55px);
+    font-weight: normal;
+    color: #c15c7b;
+    margin-bottom: 15px;
+}
+
+.date {
+    font-family: 'Poppins', sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #b58a96;
+    margin-bottom: 30px;
+}
+
+.letter-divider {
+    height: 1px;
+    width: 85%;
+    margin: 0 auto 30px;
+    background: #e8cbc8;
+}
+
+/* LETTER TEXT */
+
+.letter-content {
+    font-family: 'Caveat', cursive;
+    color: #59485e;
+
+    font-size: clamp(19px, 2.1vw, 25px);
+
+    line-height: 1.7;
+
+    text-align: center;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.greeting {
+    font-size: 27px;
+    font-weight: 700;
+    color: #665078;
+    margin-bottom: 22px;
+}
+
+.message {
+    text-align: left;
+}
+
+.closing {
+    font-family: 'Great Vibes', cursive;
+    font-size: 32px;
+    color: #c15c7b;
+    margin-top: 30px;
+}
+
+.heart-divider {
+    margin: 30px 0;
+    color: #d889a3;
+    font-size: 20px;
+    letter-spacing: 12px;
+}
+
+.footer {
+    border-top: 1px solid #e8cbc8;
+    padding-top: 20px;
+    margin-top: 35px;
+
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #b58a96;
+}
+
+/* EDITOR */
+
+.editor {
+    width: min(100%, 900px);
+    margin: 30px auto;
+
+    background: #fffaf7;
+
+    border: 1px solid #edc1ce;
+    border-radius: 15px;
+
+    padding: 28px;
+
+    box-shadow: 0 8px 30px #a34d6b20;
+}
+
+.editor h2 {
+    text-align: center;
+    font-family: 'Great Vibes', cursive;
+    font-size: 40px;
+    color: #c15c7b;
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+.editor label {
+    display: block;
+    font-size: 12px;
+    color: #87566b;
+    margin: 15px 0 8px;
+}
+
+.editor input,
+.editor textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e8b9c8;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    color: #754957;
+    background: white;
+    outline: none;
+}
+
+.editor input:focus,
+.editor textarea:focus {
+    border-color: #c15c7b;
+    box-shadow: 0 0 0 3px #c15c7b18;
+}
+
+.editor textarea {
+    min-height: 170px;
+    resize: vertical;
+}
+
+.upload-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.upload-grid input {
+    font-size: 10px;
+    padding: 8px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+button {
+    border: none;
+    border-radius: 25px;
+    padding: 13px 24px;
+
+    color: white;
+    background: #c15c7b;
+
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+
+    transition: .3s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    background: #a84465;
+}
+
+/* SMALL SCREEN LAYOUT */
+
+@media(max-width: 620px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .scrapbook {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        min-height: auto;
+        gap: 20px;
+        padding: 25px 15px;
+    }
+
+    .letter {
+        order: 1;
+        width: 100%;
+        min-height: 0;
+        padding: 40px 22px;
+    }
+
+    .photo-gallery {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        height: auto;
+        width: 100%;
+        gap: 20px;
+    }
+
+    .left-gallery {
+        order: 2;
+    }
+
+    .right-gallery {
+        order: 3;
+    }
+
+    .photo {
+        width: 100%;
+        max-width: 180px;
+        justify-self: center;
+    }
+
+    .photo img {
+        height: 130px;
+    }
+
+    .doodle {
+        display: none;
+    }
+
+    .upload-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* PRINT */
+
+@media print {
+
+    body {
+        padding: 0;
+        background: white;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .editor {
+        display: none;
+    }
+
+    .scrapbook {
+        box-shadow: none;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- MAIN SCRAPBOOK -->
+
+<main class="scrapbook">
+
+    <!-- BACKGROUND DECORATIONS -->
+
+    <div class="doodle d1">♡</div>
+    <div class="doodle d2">✧</div>
+    <div class="doodle d3">♥</div>
+    <div class="doodle d4">☆</div>
+    <div class="doodle d5">♡</div>
+    <div class="doodle d6">✿</div>
+
+
+    <!-- LEFT THREE PICTURES -->
+
+    <aside class="photo-gallery left-gallery">
+
+        <div class="photo">
+            <img id="pic1"
+            src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=500"
+            alt="Memory one">
+            <span>Sweet memories ♡</span>
+        </div>
+
+        <div class="photo">
+            <img id="pic2"
+            src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=500"
+            alt="Memory two">
+            <span>Little moments</span>
+        </div>
+
+        <div class="photo">
+            <img id="pic3"
+            src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=500"
+            alt="Memory three">
+            <span>Forever special</span>
+        </div>
+
+    </aside>
+
+
+    <!-- CENTER LETTER -->
+
+    <section class="letter">
+
+        <h1>My Dearest Love,</h1>
+
+        <div class="date">
+            NEW YEAR • NEW MEMORIES • NEW BEGINNINGS
+        </div>
+
+        <div class="letter-divider"></div>
+
+        <div class="letter-content">
+
+            <div class="greeting" id="letterGreeting">
+                My Beloved Jillian,
+            </div>
+
+            <div class="message" id="letterMessage">My loveee,
+
+Looking back at 2026, I won't pretend it was an easy year. There were heavy days, quiet struggles, and moments that really tested us.
+
+Through every single one of those rough patches, having you beside me was what kept me grounded.
+
+Thank you for holding my hand when things felt overwhelming, for listening without judgment, and for never giving up on us.
+
+As we welcome another year, I hope we continue to grow, understand each other, and create more beautiful memories together.
+
+I don't know everything that 2027 will bring, but I hope we face it together with patience, kindness, and happiness.
+
+May this year bring you endless reasons to smile.</div>
+
+        </div>
+
+        <div class="heart-divider">
+            ♡ ✧ ♡
+        </div>
+
+        <div class="letter-content">
+            Here's to another chapter,
+            filled with wonderful memories
+            and new beginnings.
+        </div>
+
+        <div class="closing">
+            Forever Yours ♡
+        </div>
+
+        <div class="footer">
+            MADE WITH LOVE • NEW YEAR 2027
+        </div>
+
+    </section>
+
+
+    <!-- RIGHT THREE PICTURES -->
+
+    <aside class="photo-gallery right-gallery">
+
+        <div class="photo">
+            <img id="pic4"
+            src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=500"
+            alt="Memory four">
+            <span>My favorite ♡</span>
+        </div>
+
+        <div class="photo">
+            <img id="pic5"
+            src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=500"
+            alt="Memory five">
+            <span>Beautiful days</span>
+        </div>
+
+        <div class="photo">
+            <img id="pic6"
+            src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=500"
+            alt="Memory six">
+            <span>Always & Forever</span>
+        </div>
+
+    </aside>
+
+</main>
+
+
+<!-- PERSONALIZATION EDITOR -->
+
+<section class="editor">
+
+    <h2>Make It Personal ♡</h2>
+
+    <label>Recipient's Name</label>
+
+    <input
+        type="text"
+        id="nameInput"
+        value="My Beloved Jillian"
+    >
+
+    <label>Your New Year Letter</label>
+
+    <textarea id="messageInput">My loveee,
+
+Looking back at 2026, I won't pretend it was an easy year. There were heavy days, quiet struggles, and moments that really tested us.
+
+Through every single one of those rough patches, having you beside me was what kept me grounded.
+
+Thank you for holding my hand when things felt overwhelming, for listening without judgment, and for never giving up on us.
+
+As we welcome another year, I hope we continue to grow, understand each other, and create more beautiful memories together.
+
+I don't know everything that 2027 will bring, but I hope we face it together with patience, kindness, and happiness.
+
+May this year bring you endless reasons to smile.</textarea>
+
+
+    <label>Upload Your Six Pictures</label>
+
+    <div class="upload-grid">
+
+        <input type="file" accept="image/*" onchange="changePhoto(event,1)">
+
+        <input type="file" accept="image/*" onchange="changePhoto(event,2)">
+
+        <input type="file" accept="image/*" onchange="changePhoto(event,3)">
+
+        <input type="file" accept="image/*" onchange="changePhoto(event,4)">
+
+        <input type="file" accept="image/*" onchange="changePhoto(event,5)">
+
+        <input type="file" accept="image/*" onchange="changePhoto(event,6)">
+
+    </div>
+
+
+    <div class="buttons">
+
+        <button onclick="updateLetter()">
+            Update My Letter ♡
+        </button>
+
+        <button onclick="window.print()">
+            Print / Save as PDF
+        </button>
+
+    </div>
+
+</section>
+
+
+<script>
+
+// UPDATE LETTER
+
+function updateLetter() {
+
+    const name = document.getElementById("nameInput")
+        .value.trim();
+
+    const message = document.getElementById("messageInput")
+        .value.trim();
+
+    if (!name || !message) {
+        alert("Please fill in the name and letter first.");
+        return;
+    }
+
+    document.getElementById("letterGreeting").textContent =
+        name + ",";
+
+    document.getElementById("letterMessage").textContent =
+        message;
+
+    alert("Your letter has been updated! ♡");
+
+}
+
+
+// UPLOAD YOUR OWN PICTURES
+
+function changePhoto(event, number) {
+
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please select an image.");
+        return;
+    }
+
+    if (file.size > 8 * 1024 * 1024) {
+        alert("Please choose a picture smaller than 8MB.");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+
+        const image = document.getElementById("pic" + number);
+
+        image.src = e.target.result;
+
+    };
+
+    reader.readAsDataURL(file);
+
+}
+
+
+// FLOATING HEARTS AND SPARKLES
+
+const decorations = ["♡", "♥", "✧", "✨", "🌸"];
+
+function createDecoration() {
+
+    const item = document.createElement("div");
+
+    item.textContent =
+        decorations[Math.floor(Math.random() * decorations.length)];
+
+    item.style.position = "fixed";
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.bottom = "-30px";
+    item.style.fontSize = (14 + Math.random() * 18) + "px";
+    item.style.color = "#d36b91";
+    item.style.pointerEvents = "none";
+    item.style.zIndex = "20";
+
+    const animation = item.animate([
+        {
+            transform: "translateY(0) rotate(0deg)",
+            opacity: 0
+        },
+        {
+            opacity: .8,
+            offset: .2
+        },
+        {
+            transform: "translateY(-110vh) rotate(360deg)",
+            opacity: 0
+        }
+    ], {
+        duration: 7500,
+        easing: "linear"
+    });
+
+    document.body.appendChild(item);
+
+    animation.onfinish = () => item.remove();
+
+}
+
+setInterval(createDecoration, 800);
+
+</script>
+
+</body>
+</html>
